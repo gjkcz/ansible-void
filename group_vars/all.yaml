@@ -18,6 +18,7 @@ xbps_install:
   - tree
   - fd
   - shellcheck
+  - atool
   # Software development
   - git
   - gcc
