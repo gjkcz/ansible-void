@@ -1,0 +1,8 @@
+---
+- name: Install and configure Docker
+  ansible.builtin.import_tasks: install.yaml
+  when: docker_enabled | bool
+
+- name: Remove Docker
+  ansible.builtin.import_tasks: remove.yaml
+  when: not (docker_enabled | bool)

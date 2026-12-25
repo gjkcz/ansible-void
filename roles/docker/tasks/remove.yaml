@@ -1,0 +1,18 @@
+---
+- name: Disable Docker service
+  community.general.runit:
+    name: docker
+    enabled: false
+    state: stopped
+  failed_when: false
+
+- name: Remove Docker
+  community.general.xbps:
+    name: docker
+    state: absent
+    recurse: true
+
+- name: Remove docker group
+  ansible.builtin.group:
+    name: docker
+    state: absent
