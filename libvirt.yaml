@@ -1,0 +1,5 @@
+---
+- name: Libvirt
+  hosts: all
+  roles:
+    - libvirt

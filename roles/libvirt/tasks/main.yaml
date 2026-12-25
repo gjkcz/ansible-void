@@ -1,0 +1,23 @@
+---
+- name: Install libvirt dependencies and utilities
+  community.general.xbps:
+    name:
+      - libvirt
+      - virt-manager
+    state: present
+
+- name: Enable libvirt services
+  community.general.runit:
+    name: '{{ item }}'
+    enabled: true
+    state: started
+  loop:
+    - libvirtd
+    - virtlockd
+    - virtlogd
+
+- name: Add user student to the libvirt group
+  ansible.builtin.user:
+    name: student
+    groups: libvirt
+    append: true
