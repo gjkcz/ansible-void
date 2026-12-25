@@ -1,0 +1,8 @@
+---
+profile: production
+exclude_paths:
+  - .git/
+skip_list:
+  # Void Linux roles, no Galaxy metadata needed
+  - meta-no-info
+  - role-name
