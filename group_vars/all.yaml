@@ -1,7 +1,6 @@
 ---
 gnome_timeout_blank: 1800
 gnome_timeout_lock: 30
-grub_timeout: 10
 
 flatpak_install:
   - com.prusa3d.PrusaSlicer

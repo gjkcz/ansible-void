@@ -1,0 +1,4 @@
+---
+firefox_extensions_dir: /usr/lib64/firefox/distribution/extensions
+firefox_extensions:
+  - uBlock0@raymondhill.net.xpi

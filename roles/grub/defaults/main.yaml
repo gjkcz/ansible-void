@@ -1,0 +1,4 @@
+---
+grub_timeout: 10
+# Index of the default boot menu entry (os-prober adds the Windows entries)
+grub_default: 2

@@ -1,0 +1,13 @@
+---
+- name: Ensure Firefox extensions directory exists
+  ansible.builtin.file:
+    path: '{{ firefox_extensions_dir }}'
+    state: directory
+    mode: '0755'
+
+- name: Install Firefox extensions
+  ansible.builtin.copy:
+    src: '{{ item }}'
+    dest: '{{ firefox_extensions_dir }}/'
+    mode: '0644'
+  loop: '{{ firefox_extensions }}'
