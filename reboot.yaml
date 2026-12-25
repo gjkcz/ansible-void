@@ -1,6 +1,7 @@
 ---
 - name: Reboot all machines
   hosts: all
+  gather_facts: false
 
   tasks:
     - name: Reboot all machines

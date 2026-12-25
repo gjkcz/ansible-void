@@ -1,6 +1,7 @@
 ---
 - name: Shutdown all machines
   hosts: all
+  gather_facts: false
 
   tasks:
     - name: Shutting down
