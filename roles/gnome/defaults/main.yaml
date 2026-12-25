@@ -1,0 +1,35 @@
+---
+gnome_timeout_blank: 1800
+gnome_timeout_lock: 30
+
+gnome_packages:
+  - dbus
+  - gnome
+  - gdm
+  - xorg  # Prevents a crash on some systems
+
+# A custom list instead of the `gnome-apps` meta package
+gnome_apps:
+  - eog
+  - evince
+  - file-roller
+  - gsound
+  - gspell
+  - phodav
+  - dconf-editor
+  - bijiben
+  - gnome-calculator
+  - gnome-calendar
+  - gnome-clocks
+  - gnome-disk-utility
+  - gnome-font-viewer
+  - gnome-maps
+  - gnome-system-monitor
+  - gnome-console
+  - gnome-text-editor
+  - gnome-tweaks
+  - gnome-weather
+  - gnome-boxes
+  - gnome-screenshot
+  - gnome-sound-recorder
+  - gnome-dictionary

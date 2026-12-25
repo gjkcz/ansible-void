@@ -1,6 +1,6 @@
 ---
-timeout_blank: 1800
-timeout_lock: 30
+gnome_timeout_blank: 1800
+gnome_timeout_lock: 30
 grub_timeout: 10
 
 flatpak_install:
@@ -68,31 +68,6 @@ packages_install:
   - asciiquarium
   - cbonsai
   - cmatrix
-  # GNOME
-  # A custom list intead of `gnome-apps` meta package
-  - eog
-  - evince
-  - file-roller
-  - gsound
-  - gspell
-  - phodav
-  - dconf-editor
-  - bijiben
-  - gnome-calculator
-  - gnome-calendar
-  - gnome-clocks
-  - gnome-disk-utility
-  - gnome-font-viewer
-  - gnome-maps
-  - gnome-system-monitor
-  - gnome-console
-  - gnome-text-editor
-  - gnome-tweaks
-  - gnome-weather
-  - gnome-boxes
-  - gnome-screenshot
-  - gnome-sound-recorder
-  - gnome-dictionary
 packages_remove:
   - gnome-apps
   - arduino  # Old version; Install flatpak for v2

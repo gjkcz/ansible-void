@@ -1,0 +1,56 @@
+---
+- name: Install Gnome
+  community.general.xbps:
+    name: '{{ gnome_packages + gnome_apps }}'
+    state: present
+
+- name: Enable Gnome services
+  community.general.runit:
+    name: '{{ item }}'
+    enabled: true
+    state: started
+  loop:
+    - dbus
+    - gdm
+
+- name: Copy session cleanup script
+  ansible.builtin.copy:
+    src: session-cleanup.sh
+    dest: /etc/gdm/PostSession/Default
+    mode: '0755'
+
+# Takes effect on next GDM start
+- name: Enable autologin
+  ansible.builtin.copy:
+    src: gdm-custom.conf
+    dest: /etc/gdm/custom.conf
+    mode: '0644'
+
+- name: Ensure dconf directories exist
+  ansible.builtin.file:
+    path: '{{ item }}'
+    state: directory
+    mode: '0755'
+  loop:
+    - /etc/dconf/profile
+    - /etc/dconf/db/local.d
+
+- name: Create dconf user profile
+  ansible.builtin.copy:
+    src: dconf-profile-user
+    dest: /etc/dconf/profile/user
+    mode: '0644'
+
+- name: Copy dconf configuration
+  ansible.builtin.copy:
+    src: dconf-main
+    dest: /etc/dconf/db/local.d/main
+    mode: '0644'
+  notify: Update dconf database
+
+- name: Set screen timeout
+  ansible.builtin.template:
+    src: dconf-screensaver.j2
+    dest: /etc/dconf/db/local.d/screensaver
+    mode: '0644'
+  notify: Update dconf database
