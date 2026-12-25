@@ -1,0 +1,16 @@
+---
+pipewire_packages:
+  - pipewire
+  - wireplumber
+
+pipewire_config_links:
+  - src: /usr/share/examples/wireplumber/10-wireplumber.conf
+    dest: /etc/pipewire/pipewire.conf.d/10-wireplumber.conf
+  - src: /usr/share/examples/pipewire/20-pipewire-pulse.conf
+    dest: /etc/pipewire/pipewire.conf.d/20-pipewire-pulse.conf
+
+pipewire_autostart_links:
+  - src: /usr/share/applications/pipewire.desktop
+    dest: /etc/xdg/autostart/pipewire.desktop
+  - src: /usr/share/applications/pipewire-pulse.desktop
+    dest: /etc/xdg/autostart/pipewire-pulse.desktop

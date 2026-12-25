@@ -49,43 +49,8 @@
 - name: PipeWire
   hosts: all
   tags: pipewire
-
-  tasks:
-    - name: Install PipeWire
-      community.general.xbps:
-        name:
-          - pipewire
-          - wireplumber
-        state: present
-
-    - name: Ensure configuration directories exist
-      file:
-        path: '/etc/pipewire/pipewire.conf.d/'
-        state: directory
-
-    - name: Enable wireplumber pipewire config
-      file:
-        src: '/usr/share/examples/wireplumber/10-wireplumber.conf'
-        dest: '/etc/pipewire/pipewire.conf.d/10-wireplumber.conf'
-        state: link
-
-    - name: Enable pipewire-pulse config
-      ansible.builtin.file:
-        src: '/usr/share/examples/pipewire/20-pipewire-pulse.conf'
-        dest: '/etc/pipewire/pipewire.conf.d/20-pipewire-pulse.conf'
-        state: link
-        force: true
-
-    - name: Symlink PipeWire to autostart
-      file:
-        src: '{{ item.src }}'
-        dest: '{{ item.dest }}'
-        state: link
-      loop:
-        - src: '/usr/share/applications/pipewire.desktop'
-          dest: '/etc/xdg/autostart/pipewire.desktop'
-        - src: '/usr/share/applications/pipewire-pulse.desktop'
-          dest: '/etc/xdg/autostart/pipewire-pulse.desktop'
+  roles:
+    - pipewire
 
 
 - name: GRUB
