@@ -1,0 +1,21 @@
+---
+- name: Install Trezor Suite via flatpak
+  community.general.flatpak:
+    name: io.trezor.suite
+    state: present
+    remote: flathub
+    method: system
+
+- name: Ensure udev rules directory exists
+  ansible.builtin.file:
+    path: /etc/udev/rules.d
+    state: directory
+    mode: '0755'
+
+- name: Copy Trezor udev rules
+  ansible.builtin.copy:
+    src: 51-trezor.rules
+    dest: /etc/udev/rules.d/51-trezor.rules
+    owner: root
+    group: root
+    mode: '0644'
