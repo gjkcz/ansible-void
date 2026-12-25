@@ -1,73 +1,51 @@
 ---
-- name: SSH
+- name: Common configuration
   hosts: all
-  tags: ssh
   roles:
     - role: ssh
-      vars:
-        ssh_keys:
-          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEm981GRiUIsp8e4bTDv+d9SyHfQ8P18W5oovgmAfnip em@x210
-          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDqmyaaIqRU9hx8PxRnIqe/pRANIxrEEscuMWrHZF1yh snowflake@flakeX230
+      tags: ssh
+    - role: base
+      tags: base
+    - role: users
+      tags: users
+    - role: packages
+      tags: [packages, software]
+    - role: graphics
+      tags: [graphics, software]
+    - role: flatpak
+      tags: flatpak
+    - role: gnome
+      tags: gnome
+    - role: pipewire
+      tags: pipewire
+    - role: grub
+      tags: grub
+    - role: firefox
+      tags: firefox
 
-
-- name: General
-  hosts: all
-  tags: general
-  roles:
-    - base
-
-
-- name: Users
-  hosts: all
-  tags: users
-  roles:
-    - users
-
-
-- name: Software
-  hosts: all
-  tags: software
-  roles:
-    - packages
-    - graphics
-
-
-- name: Flatpak
-  hosts: all
-  tags: flatpak
-  roles:
-    - flatpak
-
-
-- name: Gnome
-  hosts: all
-  tags: gnome
-  roles:
-    - gnome
-
-
-- name: PipeWire
-  hosts: all
-  tags: pipewire
-  roles:
-    - pipewire
-
-
-- name: GRUB
-  hosts: all
-  tags: grub
-  roles:
-    - grub
-
-
-- name: Firefox
-  hosts: all
-  tags: firefox
-  roles:
-    - firefox
-
+# The following roles are optional, they only run on hosts in the
+# group with the same name (see inventories/gjk/hosts.ini)
 
 - name: Bakaláři
-  hosts: teachers
+  hosts: bakalari
   roles:
-    - bakalari
+    - role: bakalari
+      tags: bakalari
+
+- name: Trezor
+  hosts: trezor
+  roles:
+    - role: trezor
+      tags: trezor
+
+- name: Libvirt
+  hosts: libvirt
+  roles:
+    - role: libvirt
+      tags: libvirt
+
+- name: Docker
+  hosts: docker
+  roles:
+    - role: docker
+      tags: docker
