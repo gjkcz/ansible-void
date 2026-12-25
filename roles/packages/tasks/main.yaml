@@ -1,0 +1,45 @@
+---
+- name: Add non-free repository
+  community.general.xbps:
+    name: void-repo-nonfree
+    state: present
+
+- name: Upgrade all packages
+  community.general.xbps:
+    upgrade: true
+  when: packages_upgrade | bool
+  tags: upgrade
+
+- name: Install packages
+  community.general.xbps:
+    name: '{{ packages_install }}'
+    state: present
+
+- name: Recursively remove packages
+  community.general.xbps:
+    name: '{{ packages_remove }}'
+    state: absent
+    recurse: true
+
+- name: Clear xbps cache
+  ansible.builtin.command: xbps-remove -O
+  register: packages_cache
+  changed_when: packages_cache.stdout | length > 0
+  when: packages_cleanup | bool
+  tags: cleanup
+
+- name: List old kernels
+  ansible.builtin.command: vkpurge list
+  register: packages_old_kernels
+  changed_when: false
+  check_mode: false
+  when: packages_cleanup | bool
+  tags: cleanup
+
+- name: Purge old kernels
+  ansible.builtin.command: vkpurge rm all
+  changed_when: true
+  when:
+    - packages_cleanup | bool
+    - packages_old_kernels.stdout | length > 0
+  tags: cleanup

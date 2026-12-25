@@ -1,0 +1,7 @@
+---
+- name: Install video drivers
+  community.general.xbps:
+    name: >-
+      {{ graphics_packages_common +
+         (graphics_vendors | map('extract', graphics_packages_vendor) | flatten) }}
+    state: present

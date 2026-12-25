@@ -7,7 +7,7 @@ flatpak_install:
   - com.prusa3d.PrusaSlicer
   - cc.arduino.IDE2
 
-xbps_install:
+packages_install:
   # General
   - htop
   - screen
@@ -93,7 +93,7 @@ xbps_install:
   - gnome-screenshot
   - gnome-sound-recorder
   - gnome-dictionary
-xbps_remove:
+packages_remove:
   - gnome-apps
   - arduino  # Old version; Install flatpak for v2
   - arduino-cli

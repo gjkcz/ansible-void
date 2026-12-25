@@ -1,0 +1,8 @@
+---
+# Set to false (or run with --skip-tags upgrade) to skip a full system upgrade
+packages_upgrade: true
+# Set to false (or run with --skip-tags cleanup) to keep the xbps cache and old kernels
+packages_cleanup: true
+
+packages_install: []
+packages_remove: []

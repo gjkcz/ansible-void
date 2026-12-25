@@ -27,46 +27,9 @@
 - name: Software
   hosts: all
   tags: software
-
-  tasks:
-    - name: Add non-free repository
-      community.general.xbps:
-        name: void-repo-nonfree
-        state: present
-
-    - name: Upgrade all packages
-      community.general.xbps:
-        upgrade: true
-
-    - name: Install common packages
-      community.general.xbps:
-        name: '{{ xbps_install }}'
-        state: present
-
-    - name: Install video drivers
-      community.general.xbps:
-        name:
-          - mesa-dri
-          - vulkan-loader
-          - mesa-vulkan-radeon
-          - amdvlk
-          - xf86-video-amdgpu
-          - mesa-vaapi
-          - mesa-vdpau
-          - intel-video-accel
-          - mesa-vulkan-intel
-
-    - name: Recursively remove packages
-      community.general.xbps:
-        name: '{{ xbps_remove }}'
-        state: absent
-        recurse: true
-
-    - name: Clear xbps cache
-      command: 'xbps-remove -O'
-
-    - name: Purge old kernels
-      command: 'vkpurge rm all'
+  roles:
+    - packages
+    - graphics
 
 
 - name: Flatpak
