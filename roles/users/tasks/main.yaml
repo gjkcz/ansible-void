@@ -1,0 +1,33 @@
+---
+- name: Set bash as default shell for root
+  ansible.builtin.user:
+    name: root
+    shell: /bin/bash
+
+- name: User {{ users_student_name }}
+  ansible.builtin.user:
+    name: '{{ users_student_name }}'
+    password: '{{ users_student_password }}'
+    groups: '{{ users_student_groups }}'
+    state: present
+
+# Can be removed after LDAP setup
+- name: Lock bash configuration files for {{ users_student_name }}
+  ansible.builtin.file:
+    path: '/home/{{ users_student_name }}/{{ item }}'
+    owner: root
+    group: root
+    mode: '0644'
+    state: touch
+    access_time: preserve
+    modification_time: preserve
+  loop:
+    - .bashrc
+    - .bash_profile
+
+- name: Disable SSH for user {{ users_student_name }}
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    line: 'DenyUsers {{ users_student_name }}'
+    create: true
+  notify: Reload sshd

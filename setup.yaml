@@ -13,69 +13,15 @@
 - name: General
   hosts: all
   tags: general
-
-  tasks:
-    - name: Install services
-      community.general.xbps:
-        name:
-          - avahi
-          - chrony
-        state: present
-
-    - name: Enable services
-      community.general.runit:
-        name: '{{ item }}'
-        enabled: true
-        state: started
-      loop:
-        - avahi-daemon
-        - chronyd
-
-    - name: Disable unneeded services
-      community.general.runit:
-        name: '{{ item }}'
-        enabled: false
-        state: stopped
-      loop:
-        - wpa_supplicant
+  roles:
+    - base
 
 
 - name: Users
   hosts: all
   tags: users
-
-  tasks:
-    - name: Set bash as default shell for root
-      user:
-        name: root
-        shell: /bin/bash
-
-    - name: User student
-      user:
-        name: student
-        password: $6$7Z.h8Q6CO9AevdIp$8W2nuvD7ZqeXBO.Azsayx2tJ4L0KD44hOz5aNzpGPN/hUtaROvmY7aJ0x7Ie3CPawp6lV4ln2fHQQ7V5Yuy7k0
-        groups:
-          # Arduino serial access
-          - dialout
-        state: present
-
-    - name: Lock bash configuration files for student
-      # Can be removed after LDAP setup
-      file:
-        path: '{{ item }}'
-        owner: root
-        group: root
-        mode: 0644
-        state: touch
-      loop:
-        - /home/student/.bashrc
-        - /home/student/.bash_profile
-
-    - name: Disable SSH for user student
-      ansible.builtin.lineinfile:
-        path: "/etc/ssh/sshd_config"
-        line: "DenyUsers student"
-        create: true
+  roles:
+    - users
 
 
 - name: Software

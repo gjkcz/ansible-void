@@ -1,0 +1,5 @@
+---
+- name: Reload sshd
+  community.general.runit:
+    name: sshd
+    state: reloaded

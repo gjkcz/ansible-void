@@ -1,0 +1,19 @@
+---
+- name: Install base services
+  community.general.xbps:
+    name: '{{ base_packages }}'
+    state: present
+
+- name: Enable base services
+  community.general.runit:
+    name: '{{ item }}'
+    enabled: true
+    state: started
+  loop: '{{ base_services_enabled }}'
+
+- name: Disable unneeded services
+  community.general.runit:
+    name: '{{ item }}'
+    enabled: false
+    state: stopped
+  loop: '{{ base_services_disabled }}'

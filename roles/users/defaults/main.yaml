@@ -1,0 +1,7 @@
+---
+users_student_name: student
+# The password is intentionally public
+users_student_password: $6$7Z.h8Q6CO9AevdIp$8W2nuvD7ZqeXBO.Azsayx2tJ4L0KD44hOz5aNzpGPN/hUtaROvmY7aJ0x7Ie3CPawp6lV4ln2fHQQ7V5Yuy7k0
+users_student_groups:
+  # Arduino serial access
+  - dialout
