@@ -1,0 +1,31 @@
+---
+- name: Install Flatpak
+  ansible.builtin.package:
+    name: flatpak
+    state: present
+
+- name: Add Flathub remote
+  community.general.flatpak_remote:
+    name: flathub
+    state: present
+    flatpakrepo_url: https://flathub.org/repo/flathub.flatpakrepo
+    method: system
+
+- name: Install Flatpak applications
+  community.general.flatpak:
+    name: '{{ item }}'
+    state: present
+    remote: flathub
+    method: system
+  loop: '{{ flatpak_install }}'
+
+- name: Update all installed Flatpaks
+  ansible.builtin.command: flatpak update -y
+  register: flatpak_update
+  changed_when: "'Nothing to do.' not in flatpak_update.stdout"
+
+- name: Ensure Flatpak export paths are in XDG_DATA_DIRS
+  ansible.builtin.copy:
+    src: flatpak.sh
+    dest: /etc/profile.d/flatpak.sh
+    mode: '0644'
