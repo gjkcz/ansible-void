@@ -1,0 +1,7 @@
+---
+gnome_timeout_blank: 1800
+gnome_timeout_lock: 30
+
+flatpak_install:
+  - com.prusa3d.PrusaSlicer
+  - cc.arduino.IDE2
